@@ -1,9 +1,5 @@
 # Bohemia & Henry
 
-An objective, spoiler-conscious fan guide to Kingdom Come: Deliverance, published with GitHub Pages.
+Public blank-state Kingdom Come: Deliverance campaign checklist. Progress is stored only in each visitor browser (localStorage).
 
-Static HTML/CSS/JS. No personal data, no tracking.
-
-Unofficial fan site, not affiliated with Warhorse Studios or Deep Silver.
-No wiki text or images used; all guide text is original. Original text
-CC BY 4.0, original code MIT — see LICENSE.
+Unofficial fan project, not affiliated with Warhorse Studios or Deep Silver. Guide material adapted from the Kingdom Come: Deliverance Wiki under CC BY-SA 4.0; see LICENSE.
