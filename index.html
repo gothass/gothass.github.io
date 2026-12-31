@@ -214,6 +214,25 @@ document.addEventListener('change',e=>{const d=e.target.dataset;
  if(d.sk){R();return}
  if(e.target.id==='imp'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{try{mrg(JSON.parse(r.result));save();R();msg('Loaded.')}catch(err){msg('Could not read that file.')}};r.readAsText(e.target.files[0])}});
 fillPlan();R();
+</script><section style="max-width:900px;margin:24px auto;padding:16px;border:1px solid #8884;border-radius:12px">
+<h2>Your progress</h2>
+<p>Progress is saved only in this browser. Export it to move between phone and computer, or import a previous export to restore it here. Nothing is uploaded.</p>
+<textarea id="bh-state" rows="4" style="width:100%" placeholder="Paste exported progress here to import"></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+<button id="bh-export">Export progress</button>
+<button id="bh-download">Download progress file</button>
+<button id="bh-import">Import pasted progress</button>
+<label>Import file <input id="bh-file" type="file" accept=".json,.txt,application/json"></label>
+</div><p id="bh-msg" role="status"></p></section>
+<script>
+(function(){var ta=document.getElementById('bh-state'),msg=document.getElementById('bh-msg');
+function cur(){return localStorage.getItem('bhc7')||localStorage.getItem('bhc6')||''}
+function load(t){try{var o=JSON.parse(t);if(!o||typeof o!=='object')throw 0;localStorage.setItem('bhc7',JSON.stringify(o));msg.textContent='Progress imported. Reloading...';setTimeout(function(){location.reload()},400)}catch(e){msg.textContent='That progress text was not valid.'}}
+document.getElementById('bh-export').onclick=function(){ta.value=cur();ta.select();if(navigator.clipboard)navigator.clipboard.writeText(ta.value);msg.textContent=ta.value?'Progress copied. Save it somewhere safe.':'No saved progress in this browser yet.'};
+document.getElementById('bh-download').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cur()],{type:'application/json'}));a.download='bohemia-henry-progress.json';a.click()};
+document.getElementById('bh-import').onclick=function(){load(ta.value)};
+document.getElementById('bh-file').onchange=function(e){var f=e.target.files[0];if(f)f.text().then(load)};
+})();
 </script><footer style="max-width:900px;margin:24px auto;padding:16px;font-size:13px;opacity:.85;line-height:1.5">
 <p>Unofficial fan checklist. Not affiliated with Warhorse Studios or Deep Silver. Kingdom Come: Deliverance and related names and trademarks belong to their owners.</p>
 <p>Quest and guide material adapted from the <a href="https://kingdomcomedeliverance.wiki.gg">Kingdom Come: Deliverance Wiki</a> and its contributors, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; adapted material is shared under the same licence. Source links are included in the guide where available. No wiki or game images are included. Your checklist progress is stored only in your own browser.</p>
